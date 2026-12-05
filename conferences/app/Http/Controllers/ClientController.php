@@ -2,33 +2,45 @@
 
 namespace App\Http\Controllers;
 
-use App\Data\ConferenceData;
-use App\Data\UserData;
+use App\Models\Conference;
+use Illuminate\Http\Request;
 
 class ClientController extends Controller
 {
     public function index()
     {
-        return view('client.index', ['conferences' => array_filter(ConferenceData::all(), [ConferenceData::class, 'upcoming'])]);
+        $conferences = Conference::with('participants')
+            ->orderBy('date')
+            ->orderBy('time')
+            ->get()
+            ->filter(fn (Conference $conference) => $conference->isUpcoming());
+
+        return view('client.index', compact('conferences'));
     }
 
     public function show(int $id)
     {
-        $conference = ConferenceData::find($id);
-        abort_unless(ConferenceData::upcoming($conference), 404);
+        $conference = Conference::with('participants')->findOrFail($id);
+
+        abort_unless($conference->isUpcoming(), 404);
 
         return view('client.show', compact('conference'));
     }
 
-    public function register(int $id)
+    public function register(Request $request, int $id)
     {
-        $event = ConferenceData::find($id);
-        abort_unless(ConferenceData::upcoming($event), 404);
-        if (! in_array(UserData::CLIENT, $event['participants'], true)) {
-            $event['participants'][] = UserData::CLIENT;
-            ConferenceData::update($id, ['participants' => $event['participants']]);
-        }
+        $user = $request->user();
 
-        return to_route('client.show', $id)->with('status', __('messages.registered'));
+        abort_unless($user, 401);
+        abort_unless($user->roles()->where('name', 'client')->exists(), 403);
+
+        $conference = Conference::findOrFail($id);
+
+        abort_unless($conference->isUpcoming(), 404);
+
+        $conference->participants()->syncWithoutDetaching([$user->id]);
+
+        return to_route('client.show', $id)
+            ->with('status', __('messages.registered'));
     }
 }
