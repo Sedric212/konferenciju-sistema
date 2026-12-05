@@ -14,8 +14,22 @@
 <a href="{{ route($target) }}" @if(request()->routeIs($label, $label.'.*')) aria-current="page" @endif>{{ __('messages.'.$label) }}</a>
 @endforeach
 </nav>
-@php($person = \App\Data\UserData::find(request()->routeIs('admin.*') ? \App\Data\UserData::ADMIN : (request()->routeIs('employee.*') ? \App\Data\UserData::EMPLOYEE : \App\Data\UserData::CLIENT)))
-<div class="identity">{{ $person['first_name'] }} {{ $person['last_name'] }} <button disabled class="btn btn-sm btn-outline-secondary">{{ __('messages.logout') }}</button></div>
+@auth
+    <div class="identity">
+        {{ auth()->user()->name }} {{ auth()->user()->last_name }}
+
+        <form class="inline" method="post" action="{{ route('logout') }}">
+            @csrf
+            <button class="btn btn-sm btn-outline-secondary" type="submit">
+                {{ __('messages.logout') }}
+            </button>
+        </form>
+    </div>
+@else
+    <a class="btn btn-sm btn-outline-primary" href="{{ route('login') }}">
+        {{ __('messages.login') }}
+    </a>
+@endauth
 </div></header>
 <main class="shell stage">
 @if(session('status')) <p class="alert alert-success" role="status">{{ session('status') }}</p> @endif

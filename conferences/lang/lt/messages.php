@@ -67,4 +67,6 @@ return [
     'saved' => 'Duomenys išsaugoti.',
     'deleted' => 'Konferencija ištrinta.',
     'empty' => 'Konferencijų nėra.',
+        'login' => 'Prisijungti',
+    'password' => 'Slaptažodis',
 ];
