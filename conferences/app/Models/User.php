@@ -52,4 +52,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class, 'users_roles');
     }
+
+        public function conferences(): BelongsToMany
+    {
+        return $this->belongsToMany(Conference::class, 'users_conferences')
+            ->withTimestamps();
+    }
 }
