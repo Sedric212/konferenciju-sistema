@@ -7,7 +7,7 @@
 <article class="event-card"><p class="eyebrow">{{ $conference['date'] }} · {{ $conference['time'] }}</p>
 <h2>{{ $conference['title'] }}</h2><p>{{ $conference['address'] }}</p>
 <div class="actions"><a class="btn btn-outline-primary" href="{{ route('admin.conferences.edit',$conference['id']) }}">{{ __('messages.edit') }}</a>
-@if(\App\Data\ConferenceData::upcoming($conference))
+@if($conference->isUpcoming())
 <form method="post" data-confirm="{{ __('messages.confirm_delete') }}" action="{{ route('admin.conferences.destroy',$conference['id']) }}">@csrf @method('DELETE')
 <button class="btn btn-outline-danger">{{ __('messages.delete') }}</button></form>
 @else <small>{{ __('messages.no_delete') }}</small> @endif</div></article>

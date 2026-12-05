@@ -24,4 +24,14 @@ class Conference extends Model
         return $this->belongsToMany(User::class, 'users_conferences')
             ->withTimestamps();
     }
+
+        public function isUpcoming(): bool
+    {
+        $startsAt = \Illuminate\Support\Carbon::parse(
+            $this->date . ' ' . $this->time,
+            'Europe/Vilnius'
+        );
+
+        return now('Europe/Vilnius')->lt($startsAt);
+    }
 }
