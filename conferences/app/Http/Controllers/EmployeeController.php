@@ -2,20 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Data\ConferenceData;
-use App\Data\UserData;
+use App\Models\Conference;
 
 class EmployeeController extends Controller
 {
     public function index()
     {
-        return view('employee.index', ['conferences' => ConferenceData::all()]);
+        return view('employee.index', [
+            'conferences' => Conference::orderBy('date')
+                ->orderBy('time')
+                ->get(),
+        ]);
     }
 
     public function show(int $id)
     {
-        $conference = ConferenceData::find($id);
-        $conference['participants'] = array_map([UserData::class, 'find'], $conference['participants']);
+        $conference = Conference::with('participants')->findOrFail($id);
 
         return view('employee.show', compact('conference'));
     }

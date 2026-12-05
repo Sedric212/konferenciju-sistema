@@ -34,7 +34,7 @@
             <tbody>
                 @foreach ($conference['participants'] as $participant)
                     <tr>
-                        <td>{{ $participant['first_name'] }}</td>
+                        <td>{{ $participant['name'] }}</td>
                         <td>{{ $participant['last_name'] }}</td>
                         <td>{{ $participant['email'] }}</td>
                     </tr>
