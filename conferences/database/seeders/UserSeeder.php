@@ -13,14 +13,14 @@ class UserSeeder extends Seeder
         $accounts = [
             ['name' => 'Jonas', 'last_name' => 'Jonaitis', 'role' => 'admin'],
             ['name' => 'Petras', 'last_name' => 'Petraitis', 'role' => 'employee'],
-            ['name' => 'Ona', 'last_name' => 'Onaite', 'role' => 'client'],
+            ['name' => 'Ona', 'last_name' => 'Onaitė', 'role' => 'client'],
         ];
 
         foreach ($accounts as $account) {
             $role = Role::where('name', $account['role'])->firstOrFail();
 
             $user = User::firstOrCreate(
-                ['email' => $account['role'] . '@example.com'],
+                ['email' => $account['role'].'@example.com'],
                 [
                     'name' => $account['name'],
                     'last_name' => $account['last_name'],

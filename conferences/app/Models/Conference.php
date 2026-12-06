@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 
 class Conference extends Model
 {
@@ -25,10 +26,10 @@ class Conference extends Model
             ->withTimestamps();
     }
 
-        public function isUpcoming(): bool
+    public function isUpcoming(): bool
     {
-        $startsAt = \Illuminate\Support\Carbon::parse(
-            $this->date . ' ' . $this->time,
+        $startsAt = Carbon::parse(
+            $this->date.' '.$this->time,
             'Europe/Vilnius'
         );
 
