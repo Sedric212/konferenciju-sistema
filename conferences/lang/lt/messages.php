@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'create_account' => 'Sukurti paskyrą',
+    'password_confirmation' => 'Pakartokite slaptažodį',
+    'welcome_guest' => 'Prisijunkite arba sukurkite paskyrą, kad galėtumėte registruotis į konferencijas.',
+    'your_section' => 'Jūsų posistemis',
+    'error_403' => 'Neturite teisės atidaryti šio puslapio.',
+    'error_404' => 'Puslapis nerastas.',
+    'error_419' => 'Sesija baigėsi. Atnaujinkite puslapį ir bandykite dar kartą.',
+    'error_429' => 'Per daug bandymų. Palaukite minutę ir bandykite dar kartą.',
     'app_name' => 'Konferencijų sistema',
     'home' => 'Pagrindinis puslapis',
     'client' => 'Kliento posistemis',

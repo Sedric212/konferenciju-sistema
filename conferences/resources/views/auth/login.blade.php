@@ -33,4 +33,5 @@
             {{ __('messages.login') }}
         </button>
     </form>
+    <a href="{{ route('register') }}">{{ __('messages.create_account') }}</a>
 @endsection

@@ -11,7 +11,9 @@
 <a class="brand" href="{{ route('home') }}"><span aria-hidden="true">◉</span> {{ __('messages.app_name') }}</a>
 <nav aria-label="{{ __('messages.navigation') }}">
 @foreach (['home'=>'home','client'=>'client.index','employee'=>'employee.index','admin'=>'admin.index'] as $label=>$target)
+@if($label === 'home' || (auth()->check() && auth()->user()->hasRole($label)))
 <a href="{{ route($target) }}" @if(request()->routeIs($label, $label.'.*')) aria-current="page" @endif>{{ __('messages.'.$label) }}</a>
+@endif
 @endforeach
 </nav>
 @auth
@@ -26,6 +28,7 @@
         </form>
     </div>
 @else
+    <a class="btn btn-sm btn-outline-primary" href="{{ route('register') }}">{{ __('messages.create_account') }}</a>
     <a class="btn btn-sm btn-outline-primary" href="{{ route('login') }}">
         {{ __('messages.login') }}
     </a>
